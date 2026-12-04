@@ -130,26 +130,6 @@ require __DIR__ . '/partials/topo.php';
             </div>
         </section>
 
-        <section class="bloco bloco-wish">
-            <div class="bloco-cab"><h2>✨ Wishlist · na mira</h2><a href="/wishlist.php">ver todas (<?= $qtdWish ?>) →</a></div>
-            <div class="wish">
-                <?php foreach ($wish as $j): ?>
-                    <div class="wish-card">
-                        <?= miniCapa($j, 'capa-wish') ?>
-                        <?php if ($j['hype']): ?><span class="hype" title="Hype <?= (int) $j['hype'] ?> de 5"><?= chamas((int) $j['hype']) ?></span><?php endif; ?>
-                        <strong title="<?= e($j['nome']) ?>"><?= e($j['nome']) ?></strong>
-                        <small><?= e($j['plataforma']) ?></small>
-                        <?php if ($j['link_video']): ?>
-                            <a class="wish-video" href="<?= e($j['link_video']) ?>" target="_blank" rel="noopener noreferrer">▶ trailer</a>
-                        <?php endif; ?>
-                    </div>
-                <?php endforeach; ?>
-                <?php for ($v = count($wish); $v < 8; $v++): ?>
-                    <div class="wish-card wish-vaga" aria-hidden="true"><span class="capa-wish"></span><small>Vaga livre</small></div>
-                <?php endfor; ?>
-            </div>
-        </section>
-
         <?php
         /* Raio-X: distribuição da coleção (preenche o espaço e dá uma visão geral) */
         $porCat = []; $porRar = []; $porPlat = [];
@@ -193,8 +173,31 @@ require __DIR__ . '/partials/topo.php';
 
     </main>
 
+    <aside class="home-wish">
+        <section class="bloco bloco-wish">
+            <div class="bloco-cab"><h2>✨ Wishlist</h2><a href="/wishlist.php">ver todas (<?= $qtdWish ?>) →</a></div>
+            <div class="wish">
+                <?php foreach ($wish as $j): ?>
+                    <div class="wish-item">
+                        <?= miniCapa($j, 'capa-wish') ?>
+                        <div class="wish-info">
+                            <strong title="<?= e($j['nome']) ?>"><?= e($j['nome']) ?></strong>
+                            <small><?= e($j['plataforma']) ?></small>
+                            <?php if ($j['hype']): ?><span class="hype" title="Hype <?= (int) $j['hype'] ?> de 5"><?= chamas((int) $j['hype']) ?></span><?php endif; ?>
+                        </div>
+                        <?php if ($j['link_video']): ?>
+                            <a class="wish-video" href="<?= e($j['link_video']) ?>" target="_blank" rel="noopener noreferrer" aria-label="Trailer de <?= e($j['nome']) ?>">▶</a>
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
+                <?php for ($v = count($wish); $v < 8; $v++): ?>
+                    <div class="wish-item wish-vaga" aria-hidden="true"><span class="capa-wish"></span><small>Vaga livre</small></div>
+                <?php endfor; ?>
+            </div>
+        </section>
+    </aside>
 </div>
 
 <?php
-$jsExtra = $musicas ? ['/js/player.js'] : [];
+$jsExtra = $musicas ? ['/js/home.js', '/js/player.js'] : ['/js/home.js'];
 require __DIR__ . '/partials/rodape.php';

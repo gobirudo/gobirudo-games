@@ -4,35 +4,36 @@
    Layout (v2):
    - Largura maxima fixa (--home-max) e centralizada: em monitor
      grande/ultrawide a pagina nao "estica", sobra fundo dos lados.
-   - 2 colunas: lateral (bio + trilha, gruda no topo ao rolar)
-     e principal (jogando agora, top 10, wishlist, raio-x).
-   - Sem zoom e sem dezenas de media queries: poucos pontos de quebra.
+   - 3 colunas: lateral (bio + trilha), principal (jogando agora,
+     top 10, raio-x) e wishlist. As laterais esticam ate a altura
+     da coluna do meio.
+   - Tudo cabe na primeira tela: js/home.js aplica zoom quando
+     a janela e mais baixa que o painel.
+   - Poucos pontos de quebra (notebook, tablet, celular).
    ========================================================= */
 
-.pagina-home { --home-max: 1480px; }
+.pagina-home { --home-max: 1680px; }
 
 /* Cabecalho com a mesma largura do conteudo (alinha logo e menu) */
-.pagina-home .barra-site { max-width: var(--home-max); padding-inline: clamp(1rem, 2vw, 2rem); }
+.pagina-home .barra-site { max-width: calc(var(--home-max) * var(--home-z, 1)); padding-inline: clamp(1rem, 2vw, 2rem); }
 
 .home {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
-    gap: 20px;
-    align-items: start;
+    grid-template-columns: 290px minmax(0, 1fr) 360px;
+    gap: 18px;
+    align-items: stretch;
     max-width: var(--home-max);
     margin: 0 auto;
-    padding: .5rem clamp(1rem, 2vw, 2rem) 2rem;
+    padding: .25rem clamp(1rem, 2vw, 2rem) .5rem;
 }
 
-.home-lateral, .home-principal { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.home-lateral, .home-principal, .home-wish { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 
-/* Lateral acompanha a rolagem (nao deixa buraco embaixo).
-   So em tela alta o bastante para caber bio + trilha inteiras. */
-@media (min-height: 820px) {
-    .home-lateral { position: sticky; top: 16px; }
-}
+/* As laterais nao empurram a altura: quem manda e a coluna do meio */
+.home-lateral, .home-wish { contain: size; }
+.home-principal .raiox { flex: 1; }
 
 .bloco {
     position: relative;
@@ -68,9 +69,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding-top: 22px;
-    padding-bottom: 20px;
+    gap: 8px;
+    padding-top: 18px;
+    padding-bottom: 16px;
     text-align: center;
 }
 .bio > * { margin: 0; }
@@ -78,8 +79,8 @@
 /* Avatar com raios girando */
 .avatar {
     position: relative;
-    width: 96px;
-    height: 96px;
+    width: 84px;
+    height: 84px;
     padding: 4px;
     border-radius: 50%;
     background: conic-gradient(from var(--angulo), transparent 0deg, var(--raro) 40deg, #fff 52deg, transparent 80deg, transparent 180deg, var(--epic) 220deg, #fff 232deg, transparent 262deg, transparent 360deg);
@@ -125,7 +126,7 @@
 
 /* ---------- Player ---------- */
 
-.player { overflow: hidden; }
+.player { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .player-agora { display: flex; align-items: center; gap: 12px; }
 .player-agora strong { display: block; }
 .player-agora small { color: var(--suave); font-size: .78em; }
@@ -152,8 +153,9 @@
 @keyframes girar { to { transform: rotate(360deg); } }
 
 .player-video {
+    flex: 1;
+    min-height: 110px;
     margin-top: 12px;
-    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: calc(var(--raio) * .6);
     background: #000;
@@ -257,7 +259,7 @@
 .etiqueta-viva { color: #3fb950; font-size: .75em; letter-spacing: 2px; text-transform: uppercase; }
 .citacao { margin: 6px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--suave); font-style: italic; }
 
-.progresso { height: 12px; margin: 14px 0 6px; max-width: 520px; border-radius: 8px; background: color-mix(in srgb, var(--texto) 10%, transparent); }
+.progresso { height: 12px; margin: 12px 0 6px; max-width: 520px; border-radius: 8px; background: color-mix(in srgb, var(--texto) 10%, transparent); }
 .progresso i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #1a7f37, #7ee787); box-shadow: 0 0 14px rgba(126, 231, 135, .6); }
 
 .agora-destaque { overflow: hidden; border-color: color-mix(in srgb, var(--cat, var(--raro)) 45%, var(--linha)); }
@@ -272,8 +274,8 @@
     pointer-events: none;
 }
 .agora-destaque > * { position: relative; }
-.agora-grande { gap: 26px; padding: 4px; }
-.agora-grande .capa-agora { width: 110px; flex: none; box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .8); }
+.agora-grande { gap: 24px; padding: 0 4px; }
+.agora-grande .capa-agora { width: 96px; flex: none; box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .8); }
 .agora-grande h3 { margin: 6px 0 4px; font-size: 1.6rem; line-height: 1.15; font-family: var(--fonte-titulo); }
 .agora-grande .agora-info { flex: 1; }
 .agora-grande .agora-info > small { font-size: .95em; }
@@ -304,7 +306,7 @@
 .mini-linha { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
 .mini-pos { color: var(--suave); font-weight: 800; font-size: .7em; }
 
-.top10 .podio { grid-column: span 7; display: grid; grid-template-columns: 40% 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 12px; padding: 10px; }
+.top10 .podio { grid-column: span 7; display: grid; grid-template-columns: 34% 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 12px; padding: 10px; }
 .top10 .podio .mini-capa  { grid-row: 1 / -1; }
 .top10 .podio .mini-linha { margin-top: 2px; align-self: start; }
 .top10 .podio strong { margin-top: 6px; font-size: 1em; white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
@@ -322,53 +324,56 @@
     box-shadow: 0 0 22px color-mix(in srgb, var(--med) 25%, transparent);
 }
 
-/* ---------- Wishlist (vitrine de capas, mesma linguagem do Top 10) ---------- */
+/* ---------- Wishlist (coluna da direita, itens grandes que enchem a altura) ---------- */
 
-.wish { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
+.bloco-wish { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.wish { flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
 
-.wish-card {
-    position: relative;
+.wish-item {
+    flex: 1;
     display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-    padding: 6px 6px 8px;
+    align-items: center;
+    gap: 14px;
+    min-height: 74px;
+    padding: 6px 10px 6px 6px;
     border: 1px solid var(--linha);
-    border-radius: calc(var(--raio) * .75);
+    border-radius: calc(var(--raio) * .7);
     background: color-mix(in srgb, var(--bg) 55%, transparent);
     transition: transform .2s, border-color .2s;
 }
-.wish-card:not(.wish-vaga):hover { transform: translateY(-4px); border-color: var(--epic); }
-.wish-card .capa-wish { width: 100%; margin-bottom: 6px; }
-.wish-card strong {
+.wish-item:not(.wish-vaga):hover { transform: translateX(-4px); border-color: var(--epic); }
+.capa-wish { width: 58px; flex: none; }
+.capa-wish .mini-iniciais { font-size: .75rem; }
+
+.wish-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wish-info strong {
     display: -webkit-box;
     overflow: hidden;
-    font-size: .8em;
+    font-size: .95em;
     line-height: 1.25;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
 }
-.wish-card small { color: var(--suave); font-size: .7em; }
+.wish-info small { color: var(--suave); font-size: .78em; }
+.hype { font-size: .8em; letter-spacing: -2px; }
 
-/* Hype vira um selo em cima da capa */
-.wish-card .hype {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    z-index: 2;
-    padding: 2px 6px 3px;
-    border-radius: 999px;
-    background: rgba(0, 0, 0, .65);
-    backdrop-filter: blur(4px);
-    font-size: .62em;
-    letter-spacing: -2px;
+.wish-video {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--linha);
+    border-radius: 50%;
+    color: var(--raro);
+    font-size: .75em;
+    text-decoration: none;
 }
-.wish-video { margin-top: 4px; color: var(--raro); font-size: .72em; text-decoration: none; }
-.wish-video:hover { text-decoration: underline; }
+.wish-video:hover { border-color: var(--raro); background: color-mix(in srgb, var(--raro) 15%, transparent); }
 
-.wish-vaga { justify-content: flex-start; border-style: dashed; opacity: .4; }
+.wish-vaga { border-style: dashed; opacity: .4; }
 .wish-vaga .capa-wish { display: block; aspect-ratio: 3 / 4; border: 1px dashed var(--linha); border-radius: 6px; }
-.wish-vaga small { text-align: center; letter-spacing: 2px; text-transform: uppercase; }
+.wish-vaga small { color: var(--suave); font-size: .72em; letter-spacing: 2px; text-transform: uppercase; }
 
 /* ---------- Raio-X ---------- */
 
@@ -396,15 +401,18 @@
    RESPONSIVO: so 3 pontos de quebra
    ========================================================= */
 
-/* Notebook: wishlist em 2 linhas de 4 */
-@media (max-width: 1280px) {
-    .wish { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Notebook: colunas laterais um pouco mais finas */
+@media (max-width: 1400px) {
+    .home { grid-template-columns: 260px minmax(0, 1fr) 300px; }
 }
 
-/* Tablet: 1 coluna; bio e trilha lado a lado em cima */
+/* Tablet: 1 coluna e a pagina rola normalmente */
 @media (max-width: 1024px) {
-    .home { grid-template-columns: 1fr; }
-    .home-lateral { position: static; display: grid; grid-template-columns: 1fr 1fr; }
+    .home { grid-template-columns: 1fr; padding-bottom: 2rem; }
+    .home-lateral, .home-wish { contain: none; }
+    .home-lateral { display: grid; grid-template-columns: 1fr 1fr; }
+    .player-video { flex: none; aspect-ratio: 16 / 9; }
+    .wish { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
 }
 
 /* Celular */
@@ -417,5 +425,5 @@
     .top10 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .top10 .mini { grid-column: auto; }
     .top10 .podio { grid-column: 1 / -1; grid-template-columns: 34% 1fr; }
-    .wish { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wish { grid-template-columns: 1fr; }
 }
