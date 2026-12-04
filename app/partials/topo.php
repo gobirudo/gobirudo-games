@@ -3,7 +3,7 @@
 $cssExtra = $cssExtra ?? [];
 ?>
 <!doctype html>
-<html lang="pt-BR" data-tema="holo" data-layout="grade">
+<html lang="pt-BR" data-tema="neon" data-layout="grade">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,7 +41,7 @@ $cssExtra = $cssExtra ?? [];
 
     <div class="seletor-tema">
         <button type="button" class="seletor-botao" id="seletor-botao" aria-expanded="false" aria-controls="seletor-lista">
-            <span class="orbe orbe-holo" id="seletor-orbe"></span>
+            <span class="orbe orbe-neon" id="seletor-orbe"></span>
             <span class="nome-tema" id="seletor-nome">Tema</span>
             <span class="seta" aria-hidden="true">▾</span>
         </button>
