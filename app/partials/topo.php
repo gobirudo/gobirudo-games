@@ -21,6 +21,7 @@ $cssExtra = $cssExtra ?? [];
     <link rel="stylesheet" href="/css/cartas.css">
     <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/temas.css">
+    <link rel="stylesheet" href="/css/molduras.css">
     <?php foreach ($cssExtra as $css): ?>
         <link rel="stylesheet" href="<?= e($css) ?>">
     <?php endforeach; ?>
