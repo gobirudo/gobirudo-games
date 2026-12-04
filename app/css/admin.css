@@ -216,3 +216,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #f5c54255; border
     .form-grade, .dois, .tres, .linha-form { grid-template-columns: 1fr; }
     .tabela th:nth-child(3), .tabela td:nth-child(3) { display: none; }
 }
+
+/* Caixinha "Jogo online" no formulario */
+label.check { display: flex; align-items: center; gap: 8px; }
+label.check input { width: auto; margin: 0; }

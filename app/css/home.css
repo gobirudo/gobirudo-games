@@ -453,3 +453,40 @@
 /* Nome inteiro no Top 10 e na wishlist da home (ate 3 linhas, sem cortar) */
 .top10 .mini strong { -webkit-line-clamp: 3; min-height: 3.75em; overflow-wrap: anywhere; }
 .wish-info strong { -webkit-line-clamp: 3; }
+
+/* =========================================================
+   JOGANDO AGORA com 2 jogos lado a lado (offline + online)
+   ========================================================= */
+.agora-duplo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
+.agora-duplo .agora-grande {
+    position: relative;
+    gap: 16px;
+    padding: 10px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--cat) 35%, var(--linha));
+    border-radius: calc(var(--raio) * .7);
+    background: color-mix(in srgb, var(--bg) 45%, transparent);
+}
+/* Fundo borrado com a capa de cada jogo */
+.agora-duplo .agora-grande::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--capa) center / cover;
+    filter: blur(22px) saturate(1.3);
+    opacity: .25;
+    pointer-events: none;
+}
+.agora-duplo .agora-grande > * { position: relative; }
+.agora-destaque:has(.agora-duplo)::before { display: none; }
+.agora-duplo .capa-agora { width: 78px; }
+.agora-duplo h3 { font-size: 1.2rem; margin: 4px 0 2px; }
+.agora-duplo .progresso { height: 9px; margin: 8px 0 4px; }
+.agora-duplo .agora-info small { display: block; }
+
+.selo-modo { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .66em; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+.selo-modo.offline { color: #7ee787; background: #3fb95022; border: 1px solid #3fb95066; }
+.selo-modo.online  { color: #ff9f1c; background: #ff9f1c22; border: 1px solid #ff9f1c66; animation: pisca-online 2s ease-in-out infinite; }
+@keyframes pisca-online { 50% { box-shadow: 0 0 12px #ff9f1c88; } }
+@media (prefers-reduced-motion: reduce) { .selo-modo.online { animation: none; } }
+@media (max-width: 720px) { .agora-duplo { grid-auto-flow: row; } .agora-duplo .agora-grande { flex-direction: row; text-align: left; } }

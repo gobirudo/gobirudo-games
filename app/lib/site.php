@@ -53,6 +53,22 @@ function jogandoAgora(array $jogos): ?array
     return $jogando[0] ?? null;
 }
 
+/* Jogando agora (home): ate 1 offline + 1 online.
+   Se nao tiver online, mostra ate 2 offline (e vice-versa). */
+function jogandoAgoraLista(array $jogos): array
+{
+    $jogando = array_values(array_filter($jogos, fn($j) => $j['status'] === 'jogando'));
+    usort($jogando, fn($a, $b) => ($b['progresso'] !== null) <=> ($a['progresso'] !== null));
+    $off = array_values(array_filter($jogando, fn($j) => empty($j['online'])));
+    $on  = array_values(array_filter($jogando, fn($j) => !empty($j['online'])));
+    $lista = array_filter([$off[0] ?? null, $on[0] ?? null]);
+    foreach ($jogando as $j) {
+        if (count($lista) >= 2) break;
+        if (!in_array($j, $lista, true)) $lista[] = $j;
+    }
+    return array_values($lista);
+}
+
 /* Mesma carta o dia inteiro; muda à meia-noite. */
 function cartaDoDia(array $jogos): ?array
 {
