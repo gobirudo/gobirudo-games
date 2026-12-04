@@ -449,3 +449,7 @@
     box-shadow: var(--sombra-carta), 0 0 28px -10px color-mix(in srgb, var(--raro) 45%, transparent);
 }
 .bloco-cab h2 { color: color-mix(in srgb, var(--texto) 70%, var(--raro)); }
+
+/* Nome inteiro no Top 10 e na wishlist da home (ate 3 linhas, sem cortar) */
+.top10 .mini strong { -webkit-line-clamp: 3; min-height: 3.75em; overflow-wrap: anywhere; }
+.wish-info strong { -webkit-line-clamp: 3; }

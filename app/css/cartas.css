@@ -1164,3 +1164,24 @@ body { padding-bottom: 0; }
 .virar-aviso i { display: block; width: 0; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--borda), color-mix(in srgb, var(--borda) 40%, white)); box-shadow: 0 0 8px var(--borda); }
 .carta.contando .virar-aviso i { width: 100%; transition: width 5s linear; }
 .carta:not(.contando) .virar-aviso i { transition: width .2s; }
+
+/* =========================================================
+   NOME INTEIRO NA CARTA: quebra em linhas em vez de "..."
+   (ate 4 linhas, para nomes enormes como "Zelda ... Remake 2026").
+   Altura minima de 2 linhas para as cartas ficarem alinhadas.
+   Selo de nota (ou chamas de hype) fica no lugar.
+   ========================================================= */
+.topo h2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    min-height: 2.4em;
+    font-size: .95rem;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    align-content: center;
+}
+[data-tema="retro"] .topo h2 { font-size: .58rem; line-height: 1.5; min-height: 3em; }
+[data-layout="vitrine"] .topo h2 { font-size: 1.15rem; }
