@@ -1,19 +1,18 @@
 /* =========================================================
    MOLDURAS DE QUADRO NAS CARTAS (Colecao, Wishlist, Dropados)
-   A moldura muda pela raridade:
-     Lendario = barroco dourado entalhado (ornamentos nos cantos + brasao)
-     Epico    = art deco preto e ouro (brilho roxo)
-     Raro     = vitoriano bronze com perolas (brilho azul)
-     Comum / sem nota = madeira escura com passe-partout creme
-   Tecnica: a moldura e desenhada em .carta::before (fundo) e
-   .carta::after (ornamentos/passe-partout), por tras da carta,
-   entao a carta (frente e verso) continua igual por dentro.
+   Versao SUAVE: molduras finas, sem arabescos e sem brilho
+   pulsando. A raridade muda so o acabamento:
+     Lendario = ouro fosco com filete claro
+     Epico    = preto com filete duplo dourado
+     Raro     = bronze com fileira de pontinhos discreta
+     Comum / sem nota = madeira escura com passe-partout estreito
+   A moldura fica em .carta::before/::after, por tras da carta.
    ========================================================= */
 
-/* Mais espaco entre as cartas para as molduras nao se encostarem */
-.colecao { gap: 84px 86px; max-width: 1480px; padding-top: 3rem; padding-inline: 3rem; }
+/* Espaco entre as cartas para as molduras nao se encostarem */
+.colecao { gap: 52px 48px; max-width: 1360px; padding-top: 2.2rem; padding-inline: 2rem; }
 
-.colecao .carta { --fw: 26px; }
+.colecao .carta { --fw: 12px; }
 .colecao .carta::before,
 .colecao .carta::after {
     content: '';
@@ -21,99 +20,44 @@
     inset: calc(var(--fw) * -1);
     z-index: 0;
     pointer-events: none;
-    background-repeat: no-repeat;
 }
-.colecao .carta::before { transform: translateZ(-2px); }
-.colecao .carta::after  { transform: translateZ(-1px); inset: calc(var(--fw) * -1 - 2px); }
+.colecao .carta::before { transform: translateZ(-2px); box-shadow: 0 14px 26px -14px #000; transition: box-shadow .3s; }
+.colecao .carta::after  { transform: translateZ(-1px); }
+.colecao .carta:hover::before { box-shadow: 0 20px 34px -14px #000, 0 0 18px -8px var(--borda); }
 
 /* A carta vira a "pintura": cantos retos, sem a borda colorida antiga */
-.colecao .face { border-width: 0; border-radius: 3px; }
-.colecao .raridade-lendario .face {
-    animation: none;
-    background: linear-gradient(160deg, var(--card-2), var(--card) 55%);
-}
+.colecao .face { border-width: 0; border-radius: 2px; }
+.colecao .raridade-lendario .face { animation: none; background: linear-gradient(160deg, var(--card-2), var(--card) 55%); }
 
-/* ---------- 1 Barroco dourado entalhado ---------- */
-.colecao .raridade-lendario { --fw: 30px; }
+/* ---------- Lendario: ouro fosco ---------- */
 .colecao .raridade-lendario::before {
-    background:
-        repeating-linear-gradient(90deg, #0000 0 10px, #fff6 10px 11px, #0000 11px 14px) top / 100% 6px no-repeat,
-        repeating-linear-gradient(90deg, #0000 0 10px, #fff6 10px 11px, #0000 11px 14px) bottom / 100% 6px no-repeat,
-        linear-gradient(135deg, #fff6c8, #e3b341 18%, #7a4e00 38%, #f5c542 52%, #8a5a00 70%, #ffe9a0 85%, #b8862b);
-    box-shadow:
-        inset 0 0 0 2px #4a2e00, inset 0 0 0 5px #ffe9a0, inset 0 0 0 8px #8a5a00,
-        inset 0 0 0 12px #e8c25a, inset 0 0 0 14px #5a3a00, inset 0 0 0 20px #c9982e,
-        inset 0 0 0 22px #3a2400, inset 0 0 0 26px #f5d77a, inset 0 0 0 28px #4a2e00,
-        0 30px 50px -18px #000, 0 0 40px -10px #f5c54288;
-}
-.colecao .raridade-lendario::after {
-    background-image:
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fff3b0'/><stop offset='.5' stop-color='%23d9a632'/><stop offset='1' stop-color='%236b4400'/></linearGradient></defs><g fill='url(%23g)' stroke='%234a2e00' stroke-width='1'><path d='M2 2c26 0 38 8 44 26-12-12-24-12-32-6 8 4 12 12 6 18-3-9-9-12-18-9C2 18 0 10 2 2z'/><path d='M50 6c10 0 16 4 18 10-6-4-12-4-18 0zM6 50c0 10 4 16 10 18-4-6-4-12 0-18z'/><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3' fill='%23fff8d0'/></g></svg>"),
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fff3b0'/><stop offset='.5' stop-color='%23d9a632'/><stop offset='1' stop-color='%236b4400'/></linearGradient></defs><g fill='url(%23g)' stroke='%234a2e00' stroke-width='1' transform='matrix(-1 0 0 1 80 0)'><path d='M2 2c26 0 38 8 44 26-12-12-24-12-32-6 8 4 12 12 6 18-3-9-9-12-18-9C2 18 0 10 2 2z'/><path d='M50 6c10 0 16 4 18 10-6-4-12-4-18 0zM6 50c0 10 4 16 10 18-4-6-4-12 0-18z'/><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3' fill='%23fff8d0'/></g></svg>"),
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fff3b0'/><stop offset='.5' stop-color='%23d9a632'/><stop offset='1' stop-color='%236b4400'/></linearGradient></defs><g fill='url(%23g)' stroke='%234a2e00' stroke-width='1' transform='matrix(1 0 0 -1 0 80)'><path d='M2 2c26 0 38 8 44 26-12-12-24-12-32-6 8 4 12 12 6 18-3-9-9-12-18-9C2 18 0 10 2 2z'/><path d='M50 6c10 0 16 4 18 10-6-4-12-4-18 0zM6 50c0 10 4 16 10 18-4-6-4-12 0-18z'/><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3' fill='%23fff8d0'/></g></svg>"),
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fff3b0'/><stop offset='.5' stop-color='%23d9a632'/><stop offset='1' stop-color='%236b4400'/></linearGradient></defs><g fill='url(%23g)' stroke='%234a2e00' stroke-width='1' transform='matrix(-1 0 0 -1 80 80)'><path d='M2 2c26 0 38 8 44 26-12-12-24-12-32-6 8 4 12 12 6 18-3-9-9-12-18-9C2 18 0 10 2 2z'/><path d='M50 6c10 0 16 4 18 10-6-4-12-4-18 0zM6 50c0 10 4 16 10 18-4-6-4-12 0-18z'/><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3' fill='%23fff8d0'/></g></svg>"),
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23fff3b0'/><stop offset='.6' stop-color='%23d9a632'/><stop offset='1' stop-color='%236b4400'/></linearGradient></defs><g fill='url(%23g)' stroke='%234a2e00' stroke-width='1'><path d='M60 2c10 8 14 18 10 30-4-6-6-8-10-8s-6 2-10 8c-4-12 0-22 10-30z'/><path d='M44 26C30 30 18 26 8 16c12 4 22 4 30 0zM76 26c14 4 26 0 36-10-12 4-22 4-30 0z'/><circle cx='60' cy='18' r='4' fill='%23fff8d0'/></g></svg>");
-    background-size: 78px 78px, 78px 78px, 78px 78px, 78px 78px, 110px 36px;
-    background-position: left top, right top, left bottom, right bottom, center top;
-    inset: -40px;
-    background-origin: border-box;
+    background: linear-gradient(135deg, #b8923e, #8a6a2a 40%, #c4a050 70%, #7d5f24);
+    box-shadow: inset 0 0 0 1px #5a4418, inset 0 0 0 3px #d9bd78, inset 0 0 0 4px #5a4418, 0 14px 26px -14px #000;
 }
 
-/* ---------- 2 Madeira escura + passe-partout + filete dourado ---------- */
-.colecao :is(.raridade-comum, .raridade-sem-nota) { --fw: 38px; }
-.colecao :is(.raridade-comum, .raridade-sem-nota)::before {
-    background:
-        linear-gradient(#efe8d8, #e6dcc6) content-box,
-        repeating-linear-gradient(90deg, #3b2414 0 3px, #4f311c 3px 8px, #2a170b 8px 10px, #5a3a22 10px 13px);
-    padding: 20px;
-    box-sizing: border-box;
-    box-shadow: inset 4px 4px 0 #7a5636, inset -4px -4px 0 #170c04, inset 0 0 0 20px #0000, 0 30px 50px -18px #000;
-}
-.colecao :is(.raridade-comum, .raridade-sem-nota)::after {
-    /* passe-partout = anel creme de 18px em volta da carta (centro vazio, nunca cobre a carta) */
-    inset: -20px; border: 18px solid #ece3cf; border-top-color: #e2d6bd; border-left-color: #e2d6bd;
-}
-.colecao :is(.raridade-comum, .raridade-sem-nota) .face { box-shadow: 0 0 0 2px #c9a24a, 0 0 0 3px #6b4a10, 0 6px 12px #0006 !important; }
-
-/* ---------- 3 Art Deco ---------- */
-.colecao .raridade-epico { --fw: 26px; }
+/* ---------- Epico: preto com filete duplo dourado ---------- */
 .colecao .raridade-epico::before {
-    background:
-        linear-gradient(45deg, #0000 46%, #e3b341 46% 54%, #0000 54%) left top / 26px 26px no-repeat,
-        linear-gradient(-45deg, #0000 46%, #e3b341 46% 54%, #0000 54%) right top / 26px 26px no-repeat,
-        linear-gradient(-45deg, #0000 46%, #e3b341 46% 54%, #0000 54%) left bottom / 26px 26px no-repeat,
-        linear-gradient(45deg, #0000 46%, #e3b341 46% 54%, #0000 54%) right bottom / 26px 26px no-repeat,
-        repeating-linear-gradient(90deg, #e3b341 0 2px, #0000 2px 18px) center top / 60% 8px no-repeat,
-        repeating-linear-gradient(90deg, #e3b341 0 2px, #0000 2px 18px) center bottom / 60% 8px no-repeat,
-        linear-gradient(135deg, #1b1b22, #08080b 50%, #1b1b22);
-    box-shadow: inset 0 0 0 2px #f5d77a, inset 0 0 0 6px #0b0b0e, inset 0 0 0 7px #e3b341,
-        inset 0 0 0 12px #0b0b0e, inset 0 0 0 13px #e3b341, inset 0 0 0 24px #0b0b0e, inset 0 0 0 26px #f5d77a,
-        0 30px 50px -18px #000, 0 0 30px -10px #a371f788;
+    background: #141218;
+    box-shadow: inset 0 0 0 1px #b8923e, inset 0 0 0 4px #141218, inset 0 0 0 5px #b8923e88, 0 14px 26px -14px #000;
 }
 
-/* ---------- 4 Vitoriano bronze com perolas ---------- */
-.colecao .raridade-raro { --fw: 30px; }
+/* ---------- Raro: bronze com pontinhos ---------- */
 .colecao .raridade-raro::before {
-    background: linear-gradient(135deg, #8a6a3a, #3a220e 30%, #9a7a48 55%, #2a160a 80%, #7a5a30);
-    box-shadow: inset 0 0 0 3px #1a0c04, inset 0 0 0 5px #c9a46a, inset 0 0 0 22px #0000,
-        inset 0 0 0 24px #1a0c04, inset 0 0 0 27px #b08a4a, inset 0 0 0 30px #1a0c04, 0 30px 50px -18px #000;
+    background: linear-gradient(135deg, #6b5236, #3e2c1a 50%, #6b5236);
+    box-shadow: inset 0 0 0 1px #2a1c0e, inset 0 0 0 2px #9a7a50, 0 14px 26px -14px #000;
 }
-.colecao .raridade-raro::after {
-    inset: -20px; border: 7px dotted #f6ead0; border-radius: 2px; filter: drop-shadow(0 1px 1px #000) drop-shadow(0 0 3px #fff8);
+.colecao .raridade-raro::after { inset: -8px; border: 3px dotted #d8c49a99; }
+
+/* ---------- Comum / sem nota: madeira + passe-partout estreito ---------- */
+.colecao :is(.raridade-comum, .raridade-sem-nota) { --fw: 16px; }
+.colecao :is(.raridade-comum, .raridade-sem-nota)::before {
+    background: repeating-linear-gradient(90deg, #3b2414 0 3px, #48301c 3px 8px, #2e1b0f 8px 10px);
+    box-shadow: inset 2px 2px 0 #5e4128, inset -2px -2px 0 #1a0e06, 0 14px 26px -14px #000;
 }
+.colecao :is(.raridade-comum, .raridade-sem-nota)::after { inset: -8px; border: 7px solid #e4dac6; }
 
-
-/* Brilho por raridade ao passar o mouse */
-.colecao .carta::before { transition: box-shadow .3s, filter .3s; }
-.colecao .raridade-lendario:hover::before { filter: brightness(1.12) saturate(1.1); }
-.colecao .raridade-lendario::before { animation: moldura-ouro 3.5s ease-in-out infinite; }
-@keyframes moldura-ouro { 50% { filter: brightness(1.15); } }
-.colecao .raridade-epico:hover::before { filter: drop-shadow(0 0 18px #a371f7aa); }
-.colecao .raridade-raro:hover::before  { filter: drop-shadow(0 0 16px #3a8dffaa); }
-@media (prefers-reduced-motion: reduce) { .colecao .raridade-lendario::before { animation: none; } }
-
-/* Tela pequena: moldura mais fina e menos espaco */
+/* Celular: moldura um pouco mais fina */
 @media (max-width: 720px) {
-    .colecao { gap: 64px; padding-inline: 2.2rem; }
-    .colecao .carta { --fw: 18px !important; }
+    .colecao { gap: 40px; padding-inline: 1.4rem; }
+    .colecao .carta { --fw: 9px !important; }
 }
