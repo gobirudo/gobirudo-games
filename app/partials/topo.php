@@ -17,6 +17,7 @@ $cssExtra = $cssExtra ?? [];
             if (l) document.documentElement.dataset.layout = l;
         } catch (e) {}
     </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/cartas.css">
     <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/temas.css">
