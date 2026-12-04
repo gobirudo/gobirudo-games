@@ -7,7 +7,7 @@ $id    = (int) ($_GET['id'] ?? 0);
 $jogo  = [
     'nome' => '', 'franquia' => '', 'plataforma' => '', 'genero' => 'JRPG', 'nota' => null,
     'vezes_zerado' => 0, 'ultimo_ano_jogado' => null, 'status' => 'zerado', 'hype' => null,
-    'progresso' => null, 'comentario' => '', 'imagem' => null, 'link_video' => '',
+    'progresso' => null, 'online' => 0, 'comentario' => '', 'imagem' => null, 'link_video' => '',
 ];
 
 if ($id) {
@@ -49,6 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $jogo['hype']              = $hype === null ? null : (int) $hype;
     $prog                      = numero('progresso', 0, 100, $erros, 'Progresso');
     $jogo['progresso']         = $prog === null ? null : (int) $prog;
+    $jogo['online']            = isset($_POST['online']) ? 1 : 0;
 
     if ($jogo['nome'] === '' || mb_strlen_seguro($jogo['nome']) > 120)        $erros[] = 'Nome é obrigatório (até 120 caracteres).';
     if ($jogo['plataforma'] === '' || mb_strlen_seguro($jogo['plataforma']) > 40) $erros[] = 'Plataforma é obrigatória (até 40 caracteres).';
@@ -70,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$erros) {
         $campos = ['nome', 'franquia', 'plataforma', 'genero', 'nota', 'vezes_zerado', 'ultimo_ano_jogado',
-                   'status', 'hype', 'progresso', 'comentario', 'imagem', 'link_video'];
+                   'status', 'hype', 'progresso', 'online', 'comentario', 'imagem', 'link_video'];
         $valores = [];
         foreach ($campos as $c) {
             $v = $jogo[$c];
@@ -154,6 +155,7 @@ require __DIR__ . '/../partials/admin_topo.php';
                 <label data-so="wishlist">Hype 🔥 (1 a 5)<input name="hype" type="number" min="1" max="5" value="<?= e((string) $jogo['hype']) ?>"></label>
                 <label data-so="jogando">Progresso (%)<input name="progresso" type="number" min="0" max="100" value="<?= e((string) $jogo['progresso']) ?>"></label>
             </div>
+            <label data-so="jogando" class="check"><input type="checkbox" name="online" value="1"<?= !empty($jogo['online']) ? ' checked' : '' ?>> Jogo online (aparece como "Online" no Jogando agora da home)</label>
 
             <label>Comentário<textarea name="comentario" rows="3" maxlength="2000"><?= e($jogo['comentario']) ?></textarea></label>
             <label>Link do vídeo (YouTube etc.)<input name="link_video" type="url" maxlength="255" value="<?= e($jogo['link_video']) ?>" placeholder="https://"></label>

@@ -11,7 +11,7 @@ $musicas  = musicas($pdo);
 $colecao  = array_values(array_filter($jogos, fn($j) => in_array($j['status'], ['zerado', 'jogando'], true)));
 $top      = topColecao($jogos);
 $wish     = topWishlist($jogos, 8);
-$agora    = jogandoAgora($jogos);
+$agoras   = jogandoAgoraLista($jogos);
 $qtdWish  = count(array_filter($jogos, fn($j) => $j['status'] === 'wishlist'));
 $tags     = array_filter(array_map('trim', explode(',', (string) $perfil['tags'])));
 
@@ -93,19 +93,28 @@ require __DIR__ . '/partials/topo.php';
     <main class="home-principal">
         <section class="bloco agora-destaque">
             <div class="bloco-cab"><h2>🎮 Jogando agora</h2><a href="/colecao.php">coleção</a></div>
-            <?php if ($agora): ?>
-                <div class="agora agora-grande" style="--cat:<?= CATEGORIAS[$agora['categoria']]['cor'] ?><?= capaUrl($agora['imagem']) ? ";--capa:url('" . capaUrl($agora['imagem']) . "')" : '' ?>">
-                    <?= miniCapa($agora, 'capa-agora') ?>
-                    <div class="agora-info">
-                        <span class="etiqueta-viva">● Em andamento</span>
-                        <h3><?= e($agora['nome']) ?></h3>
-                        <small><?= e($agora['plataforma']) ?> · <?= e($agora['genero']) ?> · <?= e($agora['franquia']) ?></small>
-                        <?php if ($agora['progresso'] !== null): ?>
-                            <div class="progresso"><i style="width:<?= (int) $agora['progresso'] ?>%"></i></div>
-                            <small class="progresso-txt"><?= (int) $agora['progresso'] ?>% concluído</small>
-                        <?php endif; ?>
-                        <?php if ($agora['comentario']): ?><p class="citacao">“<?= e($agora['comentario']) ?>”</p><?php endif; ?>
+            <?php if ($agoras): ?>
+                <div class="agora-duplo">
+                <?php foreach ($agoras as $agora): $capaAgora = capaUrl($agora['imagem']); ?>
+                    <div class="agora agora-grande" style="--cat:<?= CATEGORIAS[$agora['categoria']]['cor'] ?><?= $capaAgora ? ";--capa:url('" . $capaAgora . "')" : '' ?>">
+                        <?= miniCapa($agora, 'capa-agora') ?>
+                        <div class="agora-info">
+                            <?php if (!empty($agora['online'])): ?>
+                                <span class="selo-modo online">● Online</span>
+                            <?php else: ?>
+                                <span class="selo-modo offline">● Offline</span>
+                            <?php endif; ?>
+                            <h3><?= e($agora['nome']) ?></h3>
+                            <small><?= e($agora['plataforma']) ?> · <?= e($agora['genero']) ?></small>
+                            <?php if ($agora['progresso'] !== null): ?>
+                                <div class="progresso"><i style="width:<?= (int) $agora['progresso'] ?>%"></i></div>
+                                <small class="progresso-txt"><?= (int) $agora['progresso'] ?>% concluído</small>
+                            <?php elseif (!empty($agora['online'])): ?>
+                                <small class="progresso-txt">Partidas sem fim 🔁</small>
+                            <?php endif; ?>
+                        </div>
                     </div>
+                <?php endforeach; ?>
                 </div>
             <?php else: ?>
                 <p class="vazio-bloco">Nenhum jogo em andamento.</p>
