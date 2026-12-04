@@ -30,13 +30,14 @@ $cssExtra = $cssExtra ?? [];
 <?= seloSprite() ?>
 
 <header class="barra-site">
-    <a class="marca" href="/">Gobirudo Games</a>
-
     <nav class="menu" aria-label="Páginas">
         <?php foreach (MENU as $chave => [$href, $nome]): ?>
             <a href="<?= $href ?>"<?= $chave === $ativo ? ' aria-current="page"' : '' ?>><?= $nome ?></a>
         <?php endforeach; ?>
     </nav>
+
+    <a class="marca" href="/" data-texto="Dashboard Gamer"><span>Dashboard Gamer</span></a>
+
 
     <div class="seletor-tema">
         <button type="button" class="seletor-botao" id="seletor-botao" aria-expanded="false" aria-controls="seletor-lista">
