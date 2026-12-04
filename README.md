@@ -197,3 +197,8 @@ Commits no padrão **Conventional Commits**: `feat:`, `fix:`, `chore:`, `docs:`.
 8. Monitoramento e segurança: Zabbix, Datadog, Wazuh, hardening
 
 Segurança básica (chaves SSH, privilégio mínimo, segredos fora do Git) faz parte de **todas** as etapas; a fase 8 trata das ferramentas especializadas.
+
+## Versão para baixar (Docker)
+
+Quer o Dashboard Gamer no seu computador, com a sua coleção? Veja **[INSTALAR.md](INSTALAR.md)**:
+um comando (`docker compose up -d`) e abre em http://localhost:8080. Uso pessoal conforme [LICENSE.txt](LICENSE.txt).

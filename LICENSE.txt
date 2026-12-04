@@ -1,0 +1,15 @@
+Dashboard Gamer - Licenca de uso pessoal
+Copyright (c) 2026 gobirudo
+
+O codigo-fonte e publico para estudo e transparencia.
+
+Voce PODE:
+  - usar o Dashboard Gamer no seu computador ou servidor, para sua colecao;
+  - modificar para uso proprio.
+
+Voce NAO PODE:
+  - vender, revender ou redistribuir este software (original ou modificado),
+    nem oferecer como servico pago, sem autorizacao por escrito do autor.
+
+O software e fornecido "como esta", sem garantia de qualquer tipo.
+O autor nao se responsabiliza por perda de dados ou qualquer dano.

@@ -6,6 +6,12 @@ require_once __DIR__ . '/../lib/auth.php';
 header('X-Frame-Options: DENY');
 header('Cache-Control: no-store');
 
+// Pacote novo, sem nenhum admin ainda: vai para a tela de primeiro acesso
+if (MODO_PRODUTO && (int) conectar()->query('SELECT COUNT(*) FROM usuarios')->fetchColumn() === 0) {
+    header('Location: /admin/setup.php');
+    exit;
+}
+
 if (usuarioLogado() !== null) {
     header('Location: /admin/');
     exit;
@@ -48,12 +54,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>Entrar · Admin · Gobirudo Games</title>
+    <title>Entrar · Admin · <?= e(MARCA) ?></title>
     <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body class="tela-login">
 <form method="post" class="caixa-login" autocomplete="on">
-    <span class="marca">Gobirudo Games</span>
+    <span class="marca"><?= e(MARCA) ?></span>
     <span class="sub">Painel admin</span>
 
     <?php if ($erro): ?><p class="flash flash-erro"><?= e($erro) ?></p><?php endif; ?>

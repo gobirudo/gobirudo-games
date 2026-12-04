@@ -1,0 +1,45 @@
+# Dashboard Gamer - pacote local
+# Subir:   docker compose up -d     (depois abrir http://localhost:8080)
+# Parar:   docker compose down       (seus dados continuam salvos nos volumes)
+# Apagar TUDO (cartas e capas): docker compose down -v
+
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      # Senhas so valem dentro do seu computador (o banco nao abre porta para fora)
+      MARIADB_ROOT_PASSWORD: troque-esta-senha-root
+      MARIADB_DATABASE: db_games
+      MARIADB_USER: app_games
+      MARIADB_PASSWORD: troque-esta-senha-app
+    volumes:
+      - banco:/var/lib/mysql                          # cartas ficam aqui
+      - ./docker/db:/docker-entrypoint-initdb.d:ro    # cria as tabelas na 1a vez
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_MODO: produto                # liga a tela de primeiro acesso
+      APP_MARCA: Dashboard Gamer       # nome que aparece no topo e nas abas
+      DB_HOST: db
+      DB_NAME: db_games
+      DB_USER: app_games
+      DB_PASS: troque-esta-senha-app   # tem que ser igual a MARIADB_PASSWORD
+    ports:
+      # So o seu computador acessa. Para abrir na rede de casa, troque por "8080:80"
+      - "127.0.0.1:8080:80"
+    volumes:
+      - capas:/var/www/uploads_loja    # capas enviadas pelo admin
+
+volumes:
+  banco:
+  capas:
