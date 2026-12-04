@@ -15,12 +15,12 @@ $menuAdmin = [
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title><?= e($titulo) ?> · Admin · Gobirudo Games</title>
+    <title><?= e($titulo) ?> · Admin · <?= e(MARCA) ?></title>
     <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body class="admin">
 <aside class="lateral">
-    <a class="marca" href="/admin/">Gobirudo Games</a>
+    <a class="marca" href="/admin/"><?= e(MARCA) ?></a>
     <span class="sub">Painel admin</span>
     <nav>
         <?php foreach ($menuAdmin as $chave => [$href, $nome]): ?>
