@@ -9,9 +9,8 @@ $perfil   = perfil($pdo);
 $musicas  = musicas($pdo);
 
 $colecao  = array_values(array_filter($jogos, fn($j) => in_array($j['status'], ['zerado', 'jogando'], true)));
-$stats    = estatisticas($colecao);
 $top      = topColecao($jogos);
-$wish     = topWishlist($jogos);
+$wish     = topWishlist($jogos, 8);
 $agora    = jogandoAgora($jogos);
 $qtdWish  = count(array_filter($jogos, fn($j) => $j['status'] === 'wishlist'));
 $tags     = array_filter(array_map('trim', explode(',', (string) $perfil['tags'])));
@@ -41,7 +40,6 @@ require __DIR__ . '/partials/topo.php';
     <aside class="home-lateral">
         <section class="bloco bio">
             <div class="avatar">
-                
                 <span><?= e(iniciais($perfil['nome'])) ?></span>
             </div>
             <h1 class="bio-nome"><?= e($perfil['nome']) ?></h1>
@@ -50,16 +48,12 @@ require __DIR__ . '/partials/topo.php';
             <?php if ($tags): ?>
                 <div class="bio-tags"><?php foreach ($tags as $t): ?><span><?= e($t) ?></span><?php endforeach; ?></div>
             <?php endif; ?>
+            <?php if ($perfil['linkedin'] || $perfil['github']): ?>
             <div class="bio-links">
                 <?php if ($perfil['linkedin']): ?><a href="<?= e($perfil['linkedin']) ?>" target="_blank" rel="noopener noreferrer">LinkedIn</a><?php endif; ?>
                 <?php if ($perfil['github']): ?><a href="<?= e($perfil['github']) ?>" target="_blank" rel="noopener noreferrer">GitHub</a><?php endif; ?>
             </div>
-            <div class="bio-stats">
-                <div><strong data-alvo="<?= $stats['total'] ?>">0</strong><span>Cartas</span></div>
-                <div class="ouro"><strong data-alvo="<?= $stats['lendarias'] ?>">0</strong><span>Lendárias</span></div>
-                <div><strong data-alvo="<?= $stats['zeradas'] ?>">0</strong><span>Zeradas</span></div>
-                <div><strong data-alvo="<?= $stats['media'] ?>" data-casas="1">0</strong><span>Nota média</span></div>
-            </div>
+            <?php endif; ?>
         </section>
 
         <section class="bloco player" id="player">
@@ -136,6 +130,26 @@ require __DIR__ . '/partials/topo.php';
             </div>
         </section>
 
+        <section class="bloco bloco-wish">
+            <div class="bloco-cab"><h2>✨ Wishlist · na mira</h2><a href="/wishlist.php">ver todas (<?= $qtdWish ?>) →</a></div>
+            <div class="wish">
+                <?php foreach ($wish as $j): ?>
+                    <div class="wish-card">
+                        <?= miniCapa($j, 'capa-wish') ?>
+                        <?php if ($j['hype']): ?><span class="hype" title="Hype <?= (int) $j['hype'] ?> de 5"><?= chamas((int) $j['hype']) ?></span><?php endif; ?>
+                        <strong title="<?= e($j['nome']) ?>"><?= e($j['nome']) ?></strong>
+                        <small><?= e($j['plataforma']) ?></small>
+                        <?php if ($j['link_video']): ?>
+                            <a class="wish-video" href="<?= e($j['link_video']) ?>" target="_blank" rel="noopener noreferrer">▶ trailer</a>
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
+                <?php for ($v = count($wish); $v < 8; $v++): ?>
+                    <div class="wish-card wish-vaga" aria-hidden="true"><span class="capa-wish"></span><small>Vaga livre</small></div>
+                <?php endfor; ?>
+            </div>
+        </section>
+
         <?php
         /* Raio-X: distribuição da coleção (preenche o espaço e dá uma visão geral) */
         $porCat = []; $porRar = []; $porPlat = [];
@@ -179,29 +193,6 @@ require __DIR__ . '/partials/topo.php';
 
     </main>
 
-    <aside class="home-wish">
-        <section class="bloco bloco-wish">
-            <div class="bloco-cab"><h2>✨ Wishlist</h2><a href="/wishlist.php">ver todas (<?= $qtdWish ?>) →</a></div>
-            <div class="wish">
-                <?php foreach ($wish as $j): ?>
-                    <div class="wish-item">
-                        <?= miniCapa($j, 'capa-wish') ?>
-                        <div>
-                            <strong><?= e($j['nome']) ?></strong>
-                            <small><?= e($j['plataforma']) ?></small>
-                            <?php if ($j['link_video']): ?>
-                                <a href="<?= e($j['link_video']) ?>" target="_blank" rel="noopener noreferrer">▶ vídeo</a>
-                            <?php endif; ?>
-                        </div>
-                        <span class="hype" title="Hype <?= (int) $j['hype'] ?> de 5"><?= chamas($j['hype'] !== null ? (int) $j['hype'] : null) ?></span>
-                    </div>
-                <?php endforeach; ?>
-                <?php for ($v = count($wish); $v < 8; $v++): ?>
-                    <div class="wish-item wish-vaga" aria-hidden="true"><span class="capa-wish"></span><small>Vaga livre</small></div>
-                <?php endfor; ?>
-            </div>
-        </section>
-    </aside>
 </div>
 
 <?php
