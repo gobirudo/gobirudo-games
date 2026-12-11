@@ -25,7 +25,7 @@ const TEMAS = [
 function perfil(PDO $pdo): array
 {
     $p = $pdo->query('SELECT * FROM perfil WHERE id = 1')->fetch();
-    return $p ?: ['nome' => 'Gobirudo', 'cargo' => '', 'bio' => '', 'tags' => '', 'linkedin' => '', 'github' => ''];
+    return $p ?: ['nome' => 'Jogador', 'cargo' => '', 'bio' => '', 'tags' => '', 'linkedin' => '', 'github' => ''];
 }
 
 function musicas(PDO $pdo): array

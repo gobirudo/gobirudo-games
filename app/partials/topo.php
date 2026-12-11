@@ -7,7 +7,7 @@ $cssExtra = $cssExtra ?? [];
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($titulo) ?> · Gobirudo Games</title>
+    <title><?= e($titulo) ?> · <?= e(MARCA) ?></title>
     <meta name="description" content="Minha coleção de jogos em cartas colecionáveis.">
     <script>
         try {

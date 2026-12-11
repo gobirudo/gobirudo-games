@@ -1,6 +1,10 @@
 <?php $jsExtra = $jsExtra ?? []; ?>
 <footer class="rodape-site">
+    <?php if (MODO_PRODUTO): ?>
+    <p><?= e(MARCA) ?> · sua coleção de jogos em cartas</p>
+    <?php else: ?>
     <p>Gobirudo Games · entregue por Git, Jenkins e Ansible na AWS · <b class="versao">v1.0 · 01/12/2026 18:40</b></p>
+    <?php endif; ?>
     <span class="online"><a class="online-ponto" href="/admin/login.php" aria-label="Status: online" tabindex="-1"></a>online</span>
 </footer>
 
